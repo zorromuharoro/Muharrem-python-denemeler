@@ -1,0 +1,48 @@
+{
+    "arac1": {
+        "bilgiler": {
+            "marka": "Volkswagen",
+            "model": "Golf",
+            "yil": 2022,
+            "motor_hacmi": 1.6,
+            "yakit_tipi": "dizel",
+            "yakit_tuketimi": 5.2,
+            "bakim_maliyeti": 5000,
+            "vergi_tutari": 2500,
+            "sigorta_tutari": 3500
+        },
+        "masraflar": {
+            "yakit_maliyeti": 158600.0,
+            "bakim_maliyeti": 25000,
+            "vergi": 12500,
+            "sigorta": 17500,
+            "toplam": 213600.0
+        }
+    },
+    "arac2": {
+        "bilgiler": {
+            "marka": "Toyota",
+            "model": "Corolla",
+            "yil": 2022,
+            "motor_hacmi": 1.6,
+            "yakit_tipi": "benzin",
+            "yakit_tuketimi": 6.1,
+            "bakim_maliyeti": 4500,
+            "vergi_tutari": 2300,
+            "sigorta_tutari": 3300
+        },
+        "masraflar": {
+            "yakit_maliyeti": 195810.0,
+            "bakim_maliyeti": 22500,
+            "vergi": 11500,
+            "sigorta": 16500,
+            "toplam": 246310.0
+        }
+    },
+    "karsilastirma": {
+        "fark": 32710.0,
+        "avantajli_arac": "arac1",
+        "yillik_km": 20000,
+        "hesaplanan_yil": 5
+    }
+}

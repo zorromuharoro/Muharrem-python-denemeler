@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block title %}Ayarlar - Sera Kontrol Sistemi{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="mb-4">Sistem Ayarları</h2>
+    
+    <!-- Sistem Ayarları -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Genel Ayarlar</h5>
+        </div>
+        <div class="card-body">
+            <form id="genel_ayarlar_formu">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="max_su_deposu" class="form-label">Maksimum Su Deposu (L)</label>
+                            <input type="number" class="form-control" id="max_su_deposu" name="max_su_deposu" 
+                                   value="{{ ayarlar.max_su_deposu }}" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="max_ph_deposu" class="form-label">Maksimum PH Deposu (L)</label>
+                            <input type="number" class="form-control" id="max_ph_deposu" name="max_ph_deposu" 
+                                   value="{{ ayarlar.max_ph_deposu }}" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="otomatik_sulama" class="form-label">Otomatik Sulama</label>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="otomatik_sulama" 
+                                       name="otomatik_sulama" {% if ayarlar.otomatik_sulama %}checked{% endif %}>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="otomatik_ph" class="form-label">Otomatik PH Kontrolü</label>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="otomatik_ph" 
+                                       name="otomatik_ph" {% if ayarlar.otomatik_ph %}checked{% endif %}>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Ayarları Kaydet</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bildirim Ayarları -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Bildirim Ayarları</h5>
+        </div>
+        <div class="card-body">
+            <form id="bildirim_ayarlari_formu">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="email_bildirimleri" class="form-label">E-posta Bildirimleri</label>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="email_bildirimleri" 
+                                       name="email_bildirimleri" {% if ayarlar.email_bildirimleri %}checked{% endif %}>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="bildirim_email" class="form-label">Bildirim E-posta Adresi</label>
+                            <input type="email" class="form-control" id="bildirim_email" name="bildirim_email" 
+                                   value="{{ ayarlar.bildirim_email }}">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="kritik_sicaklik" class="form-label">Kritik Sıcaklık Uyarısı (°C)</label>
+                            <input type="number" class="form-control" id="kritik_sicaklik" name="kritik_sicaklik" 
+                                   value="{{ ayarlar.kritik_sicaklik }}" step="0.1">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="kritik_su" class="form-label">Kritik Su Seviyesi (L)</label>
+                            <input type="number" class="form-control" id="kritik_su" name="kritik_su" 
+                                   value="{{ ayarlar.kritik_su }}">
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Bildirim Ayarlarını Kaydet</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Yedekleme Ayarları -->
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Yedekleme Ayarları</h5>
+        </div>
+        <div class="card-body">
+            <form id="yedekleme_ayarlari_formu">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="otomatik_yedekleme" class="form-label">Otomatik Yedekleme</label>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="otomatik_yedekleme" 
+                                       name="otomatik_yedekleme" {% if ayarlar.otomatik_yedekleme %}checked{% endif %}>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="yedekleme_sikligi" class="form-label">Yedekleme Sıklığı</label>
+                            <select class="form-select" id="yedekleme_sikligi" name="yedekleme_sikligi">
+                                <option value="gunluk" {% if ayarlar.yedekleme_sikligi == 'gunluk' %}selected{% endif %}>Günlük</option>
+                                <option value="haftalik" {% if ayarlar.yedekleme_sikligi == 'haftalik' %}selected{% endif %}>Haftalık</option>
+                                <option value="aylik" {% if ayarlar.yedekleme_sikligi == 'aylik' %}selected{% endif %}>Aylık</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="yedekleme_konumu" class="form-label">Yedekleme Konumu</label>
+                    <input type="text" class="form-control" id="yedekleme_konumu" name="yedekleme_konumu" 
+                           value="{{ ayarlar.yedekleme_konumu }}">
+                </div>
+                <button type="submit" class="btn btn-primary">Yedekleme Ayarlarını Kaydet</button>
+                <button type="button" class="btn btn-secondary" onclick="yedeklemeBaslat()">Şimdi Yedekle</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Genel ayarları kaydet
+document.getElementById('genel_ayarlar_formu').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData.entries());
+    
+    fetch('/api/ayarlar/genel', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    }).then(response => {
+        if (response.ok) {
+            alert('Genel ayarlar kaydedildi!');
+        }
+    });
+});
+
+// Bildirim ayarlarını kaydet
+document.getElementById('bildirim_ayarlari_formu').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData.entries());
+    
+    fetch('/api/ayarlar/bildirim', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    }).then(response => {
+        if (response.ok) {
+            alert('Bildirim ayarları kaydedildi!');
+        }
+    });
+});
+
+// Yedekleme ayarlarını kaydet
+document.getElementById('yedekleme_ayarlari_formu').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData.entries());
+    
+    fetch('/api/ayarlar/yedekleme', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    }).then(response => {
+        if (response.ok) {
+            alert('Yedekleme ayarları kaydedildi!');
+        }
+    });
+});
+
+// Manuel yedekleme başlat
+function yedeklemeBaslat() {
+    if (confirm('Yedekleme işlemini başlatmak istediğinizden emin misiniz?')) {
+        fetch('/api/yedekleme/baslat', {
+            method: 'POST'
+        }).then(response => {
+            if (response.ok) {
+                alert('Yedekleme işlemi başlatıldı!');
+            }
+        });
+    }
+}
+</script>
+{% endblock %} 

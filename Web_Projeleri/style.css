@@ -1,0 +1,73 @@
+QWidget {
+    background-color: #f0f2f5;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+QLineEdit {
+    padding: 8px;
+    border: 1px solid #ccd0d5;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+QPushButton {
+    background-color: #1877f2;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-size: 14px;
+    min-width: 100px;
+}
+
+QPushButton:hover {
+    background-color: #166fe5;
+}
+
+QPushButton:disabled {
+    background-color: #ccd0d5;
+}
+
+QProgressBar {
+    border: 1px solid #ccd0d5;
+    border-radius: 5px;
+    text-align: center;
+    height: 20px;
+}
+
+QProgressBar::chunk {
+    background-color: #1877f2;
+    border-radius: 4px;
+}
+
+QTextEdit {
+    border: 1px solid #ccd0d5;
+    border-radius: 5px;
+    padding: 8px;
+    font-size: 14px;
+    background-color: white;
+}
+
+QLabel {
+    font-size: 14px;
+    color: #1c1e21;
+}
+
+QRadioButton {
+    font-size: 14px;
+    spacing: 5px;
+}
+
+QRadioButton::indicator {
+    width: 16px;
+    height: 16px;
+}
+
+QMessageBox {
+    background-color: #ffffff;
+}
+
+QMessageBox QLabel {
+    font-size: 14px;
+    color: #1c1e21;
+}

@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Sera Kontrol Sistemi{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="mb-4">Dashboard</h2>
+    
+    <!-- Sensör Verileri -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Sıcaklık</h5>
+                    <div class="sensor-value" id="sicaklik">{{ sensor_verileri.sicaklik }}°C</div>
+                    <div class="text-muted">Hedef: {{ hedef_sicaklik }}°C</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Nem</h5>
+                    <div class="sensor-value" id="nem">{{ sensor_verileri.nem }}%</div>
+                    <div class="text-muted">Hedef: {{ hedef_nem }}%</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">PH</h5>
+                    <div class="sensor-value" id="ph">{{ sensor_verileri.ph }}</div>
+                    <div class="text-muted">Hedef: {{ hedef_ph }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Işık Seviyesi</h5>
+                    <div class="sensor-value" id="isik">{{ sensor_verileri.isik_seviyesi }}%</div>
+                    <div class="text-muted">Hedef: {{ hedef_isik }}%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sistem Durumu -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Sistem Durumu</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Su Deposu:</strong> {{ sistem_durumu.su_depo_seviyesi }}L</p>
+                            <p><strong>PH Artırıcı:</strong> {{ sistem_durumu.ph_arttirici }}L</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>PH Düşürücü:</strong> {{ sistem_durumu.ph_dusurucu }}L</p>
+                            <p><strong>Yapay Işık:</strong> {% if sistem_durumu.yapay_isik %}Açık{% else %}Kapalı{% endif %}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Aktif Üretim</h5>
+                </div>
+                <div class="card-body">
+                    {% if aktif_uretim %}
+                    <p><strong>Ürün:</strong> {{ aktif_uretim.bitki_adi }}</p>
+                    <p><strong>Adet:</strong> {{ aktif_uretim.uretilen_adet }}</p>
+                    <p><strong>Başlangıç:</strong> {{ aktif_uretim.uretim_baslangic_tarihi }}</p>
+                    <p><strong>Durum:</strong> {{ aktif_uretim.durum }}</p>
+                    {% else %}
+                    <p>Aktif üretim bulunmuyor.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Son Üretim Kayıtları -->
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Son Üretim Kayıtları</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Ürün</th>
+                            <th>Adet</th>
+                            <th>Başlangıç</th>
+                            <th>Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for kayit in son_kayitlar %}
+                        <tr>
+                            <td>{{ kayit.bitki_adi }}</td>
+                            <td>{{ kayit.uretilen_adet }}</td>
+                            <td>{{ kayit.uretim_baslangic_tarihi }}</td>
+                            <td>{{ kayit.durum }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function updateSensorData() {
+    $.get('/api/sensor_verileri', function(data) {
+        $('#sicaklik').text(data.sicaklik + '°C');
+        $('#nem').text(data.nem + '%');
+        $('#ph').text(data.ph);
+        $('#isik').text(data.isik_seviyesi + '%');
+    });
+}
+
+// Her 5 saniyede bir sensör verilerini güncelle
+setInterval(updateSensorData, 5000);
+</script>
+{% endblock %} 

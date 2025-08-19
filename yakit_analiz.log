@@ -1,0 +1,5 @@
+2024-10-22 23:46:24,536 - INFO - Yeni yakýt fiyatý eklendi: Dizel=30.5, Benzin=32.1, Tarih=2024-10-22
+2024-10-22 23:46:24,536 - INFO - Yeni araç eklendi: ID=arac1, Araç=AracBilgileri(marka='Volkswagen', model='Golf', yil=2022, motor_hacmi=1.6, yakit_tipi='dizel', yakit_tuketimi=5.2, bakim_maliyeti=5000, vergi_tutari=2500, sigorta_tutari=3500)
+2024-10-22 23:46:24,536 - INFO - Yeni araç eklendi: ID=arac2, Araç=AracBilgileri(marka='Toyota', model='Corolla', yil=2022, motor_hacmi=1.6, yakit_tipi='benzin', yakit_tuketimi=6.1, bakim_maliyeti=4500, vergi_tutari=2300, sigorta_tutari=3300)
+2024-10-22 23:46:25,711 - INFO - Karþýlaþtýrma grafiði oluþturuldu: arac1 vs arac2
+2024-10-22 23:46:25,711 - INFO - Rapor kaydedildi: rapor_arac1_vs_arac2_2024-10-22.json

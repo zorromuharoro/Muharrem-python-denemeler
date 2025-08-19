@@ -1,0 +1,26 @@
+{
+    "marul": {
+        "sicaklik": 22,
+        "su_per_kok": 2,
+        "ph_araligi": [6.0, 7.0],
+        "isik_saati": 12,
+        "nem_araligi": [40, 60],
+        "buyume_suresi_gun": 45
+    },
+    "bamya": {
+        "sicaklik": 28,
+        "su_per_kok": 5,
+        "ph_araligi": [6.5, 7.5],
+        "isik_saati": 14,
+        "nem_araligi": [50, 70],
+        "buyume_suresi_gun": 60
+    },
+    "çilek": {
+        "sicaklik": 18,
+        "su_per_kok": 3,
+        "ph_araligi": [5.5, 6.5],
+        "isik_saati": 10,
+        "nem_araligi": [45, 65],
+        "buyume_suresi_gun": 90
+    }
+} 

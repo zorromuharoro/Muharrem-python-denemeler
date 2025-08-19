@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block title %}Sensör Yönetimi - Sera Kontrol Sistemi{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="mb-4">Sensör Yönetimi</h2>
+    
+    <!-- Sensör Durumu -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Sensör Durumu</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">Sensör Durumu</label>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="sensor_durumu" 
+                                   {% if sensor_durumu %}checked{% endif %} onchange="sensorDurumuDegistir(this.checked)">
+                            <label class="form-check-label" for="sensor_durumu">
+                                {% if sensor_durumu %}Aktif{% else %}Pasif{% endif %}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">Son Güncelleme</label>
+                        <p id="son_guncelleme">{{ son_guncelleme }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sensör Kalibrasyonu -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Sensör Kalibrasyonu</h5>
+        </div>
+        <div class="card-body">
+            <form id="kalibrasyon_formu">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="mb-3">
+                            <label for="sicaklik_offset" class="form-label">Sıcaklık Offset (°C)</label>
+                            <input type="number" class="form-control" id="sicaklik_offset" name="sicaklik_offset" step="0.1">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="mb-3">
+                            <label for="nem_offset" class="form-label">Nem Offset (%)</label>
+                            <input type="number" class="form-control" id="nem_offset" name="nem_offset" step="0.1">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="mb-3">
+                            <label for="ph_offset" class="form-label">PH Offset</label>
+                            <input type="number" class="form-control" id="ph_offset" name="ph_offset" step="0.1">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="mb-3">
+                            <label for="isik_offset" class="form-label">Işık Offset (%)</label>
+                            <input type="number" class="form-control" id="isik_offset" name="isik_offset" step="0.1">
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Kalibrasyonu Kaydet</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sensör Geçmişi -->
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Sensör Geçmişi</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Tarih</th>
+                            <th>Sıcaklık (°C)</th>
+                            <th>Nem (%)</th>
+                            <th>PH</th>
+                            <th>Işık (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for veri in sensor_gecmisi %}
+                        <tr>
+                            <td>{{ veri.tarih }}</td>
+                            <td>{{ veri.sicaklik }}</td>
+                            <td>{{ veri.nem }}</td>
+                            <td>{{ veri.ph }}</td>
+                            <td>{{ veri.isik_seviyesi }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function sensorDurumuDegistir(aktif) {
+    fetch('/api/sensor_durumu', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ aktif: aktif })
+    }).then(response => {
+        if (response.ok) {
+            location.reload();
+        }
+    });
+}
+
+document.getElementById('kalibrasyon_formu').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = {
+        sicaklik_offset: document.getElementById('sicaklik_offset').value,
+        nem_offset: document.getElementById('nem_offset').value,
+        ph_offset: document.getElementById('ph_offset').value,
+        isik_offset: document.getElementById('isik_offset').value
+    };
+    
+    fetch('/api/sensor_kalibrasyon', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData)
+    }).then(response => {
+        if (response.ok) {
+            alert('Kalibrasyon başarıyla kaydedildi!');
+        }
+    });
+});
+
+// Her 5 saniyede bir son güncelleme zamanını güncelle
+setInterval(() => {
+    fetch('/api/son_guncelleme').then(response => response.text())
+        .then(tarih => {
+            document.getElementById('son_guncelleme').textContent = tarih;
+        });
+}, 5000);
+</script>
+{% endblock %} 

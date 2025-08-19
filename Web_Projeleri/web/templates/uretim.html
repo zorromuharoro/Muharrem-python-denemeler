@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Üretim Yönetimi - Sera Kontrol Sistemi{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="mb-4">Üretim Yönetimi</h2>
+    
+    <!-- Yeni Üretim Başlatma -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Yeni Üretim Başlat</h5>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('uretim') }}">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="bitki_secimi" class="form-label">Bitki Seçimi</label>
+                            <select class="form-select" id="bitki_secimi" name="bitki_adi" required>
+                                <option value="">Seçiniz...</option>
+                                {% for bitki, profil in bitki_profilleri.items() %}
+                                <option value="{{ bitki }}">{{ bitki }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="uretim_adeti" class="form-label">Üretim Adedi</label>
+                            <input type="number" class="form-control" id="uretim_adeti" name="uretim_adeti" required min="1">
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Üretimi Başlat</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Aktif Üretimler -->
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Aktif Üretimler</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Ürün</th>
+                            <th>Adet</th>
+                            <th>Başlangıç</th>
+                            <th>Durum</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for uretim in aktif_uretimler %}
+                        <tr>
+                            <td>{{ uretim.bitki_adi }}</td>
+                            <td>{{ uretim.uretilen_adet }}</td>
+                            <td>{{ uretim.uretim_baslangic_tarihi }}</td>
+                            <td>{{ uretim.durum }}</td>
+                            <td>
+                                <button class="btn btn-sm btn-danger" onclick="uretimDurdur({{ uretim.id }})">
+                                    <i class="fas fa-stop"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function uretimDurdur(uretimId) {
+    if (confirm('Bu üretimi durdurmak istediğinizden emin misiniz?')) {
+        fetch(`/api/uretim/${uretimId}/durdur`, {
+            method: 'POST'
+        }).then(response => {
+            if (response.ok) {
+                location.reload();
+            }
+        });
+    }
+}
+</script>
+{% endblock %} 

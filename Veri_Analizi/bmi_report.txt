@@ -1,0 +1,22 @@
+BMI Raporu
+==================================================
+
+Rapor Tarihi: 04/03/2025 01:21
+
+Kategori Dağılımı:
+Zayıf: 0 kişi
+Normal kilolu: 1 kişi
+Fazla kilolu: 0 kişi
+1. Derece Obez: 0 kişi
+2. Derece Obez: 0 kişi
+3. Derece (Morbid) Obez: 0 kişi
+
+Toplam kişi sayısı: 1
+
+Ortalama Değerler:
+Ortalama Yaş: 23.0
+Ortalama BMI: 23.1
+
+Cinsiyet Dağılımı:
+Erkek: 0
+Kadın: 0

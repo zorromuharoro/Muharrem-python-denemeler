@@ -1,0 +1,31 @@
+Unnamed: 0,Unnamed: 1,Unnamed: 2,Unnamed: 3,Unnamed: 4,Unnamed: 5,Unnamed: 6,Unnamed: 7,Unnamed: 8
+,,,BAR,SICAKLIK °C,,,,
+,Kalibrasyon esnasındaki değerler,,1.2,20,,,,(Azaltılacak)
+,Düzeltme yapılacak değerler,,1.6,10,,Gaz düzeltmesi :,,-0.3804475853945817
+,,,,,,,,
+,,,,,,(Yuvarlatılmış),,-0.3804475853945817
+,,,,,,,,-0.3804475853945817
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,Yukarıdaki hesabın açıklaması:,,,,,,,
+,,,,,,,,
+,P,V,=,n,R,T ,,
+,160000,1.261229251398447,=,53.91422599999999,8.3145,283,,
+,,,,,,,,
+,,,,,,,,
+,"Türkiye'de genel olarak LPG Bileşimi %70 bütan, %30 propan (Kaynak Vikipedi)",,,,,,,
+,Bütan,58.1222,g/mol,,,,,
+,Propan,44.09562,g/mol,,,,,
+,LPG,53.91422599999999,g/mol,,,,,
+,,,,,,,,
+,1 bar =,100000 Pa,,,,,,
+,,,,,,,,
+,P V = n R T,,,,,,,
+,P paskal olarak basınç,,,,,,,
+,V kübik metre olarak hacim,,,,,,,
+,n gazın mol sayısı,,,,,,,
+,R gaz sabiti (8.3145 J/(mol K)),,,,,,,
+,T Kelvin olarak sıcaklık,,,,,,,
+,,,,,,,emrahdt,

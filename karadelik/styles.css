@@ -1,0 +1,90 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background-color: #000;
+    color: #fff;
+}
+
+canvas {
+    display: block;
+}
+
+#controls, #info {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 10px;
+    border-radius: 5px;
+}
+
+#controls {
+    top: 10px;
+    left: 10px;
+}
+
+#info {
+    top: 10px;
+    right: 10px;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+label {
+    display: inline-block;
+    width: 150px;
+}
+
+input, select {
+    margin-bottom: 10px;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 5px;
+    margin-top: 10px;
+}
+
+#mobileWarning {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: #ff0;
+    color: #000;
+    text-align: center;
+    padding: 10px;
+    z-index: 1000;
+}
+
+@media (max-width: 768px) {
+    #controls, #info {
+        display: none;
+    }
+
+    #mobileWarning {
+        display: block;
+    }
+}
+
+/* Temalar */
+.classic {
+    --star-color: 220, 220, 220;
+    --black-hole-color: 0, 0, 0;
+    --accretion-disk-color: 255, 100, 0;
+}
+
+.neon {
+    --star-color: 0, 255, 255;
+    --black-hole-color: 255, 0, 255;
+    --accretion-disk-color: 0, 255, 0;
+}
+
+.pastel {
+    --star-color: 255, 204, 204;
+    --black-hole-color: 204, 255, 204;
+    --accretion-disk-color: 204, 204, 255;
+}

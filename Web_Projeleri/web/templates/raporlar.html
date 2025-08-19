@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+
+{% block title %}Raporlar - Sera Kontrol Sistemi{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="mb-4">Raporlar</h2>
+    
+    <!-- Rapor Filtreleri -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Rapor Filtreleri</h5>
+        </div>
+        <div class="card-body">
+            <form id="rapor_filtre_formu">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="mb-3">
+                            <label for="baslangic_tarihi" class="form-label">Başlangıç Tarihi</label>
+                            <input type="date" class="form-control" id="baslangic_tarihi" name="baslangic_tarihi">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="mb-3">
+                            <label for="bitis_tarihi" class="form-label">Bitiş Tarihi</label>
+                            <input type="date" class="form-control" id="bitis_tarihi" name="bitis_tarihi">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="mb-3">
+                            <label for="bitki_turu" class="form-label">Bitki Türü</label>
+                            <select class="form-select" id="bitki_turu" name="bitki_turu">
+                                <option value="">Tümü</option>
+                                {% for bitki in bitki_turleri %}
+                                <option value="{{ bitki }}">{{ bitki }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="mb-3">
+                            <label for="rapor_turu" class="form-label">Rapor Türü</label>
+                            <select class="form-select" id="rapor_turu" name="rapor_turu">
+                                <option value="uretim">Üretim Raporu</option>
+                                <option value="sensor">Sensör Raporu</option>
+                                <option value="kaynak">Kaynak Kullanımı</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Rapor Oluştur</button>
+                <button type="button" class="btn btn-secondary" onclick="raporuIndir()">Raporu İndir</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Üretim Raporu -->
+    <div class="card mb-4" id="uretim_raporu">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Üretim Raporu</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Ürün</th>
+                            <th>Toplam Üretim</th>
+                            <th>Başarılı</th>
+                            <th>Başarısız</th>
+                            <th>Ortalama Büyüme Süresi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rapor in uretim_raporu %}
+                        <tr>
+                            <td>{{ rapor.urun }}</td>
+                            <td>{{ rapor.toplam_uretim }}</td>
+                            <td>{{ rapor.basarili }}</td>
+                            <td>{{ rapor.basarisiz }}</td>
+                            <td>{{ rapor.ortalama_sure }} gün</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sensör Raporu -->
+    <div class="card mb-4" id="sensor_raporu">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Sensör Raporu</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Sensör</th>
+                            <th>Minimum Değer</th>
+                            <th>Maksimum Değer</th>
+                            <th>Ortalama Değer</th>
+                            <th>Anomali Sayısı</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rapor in sensor_raporu %}
+                        <tr>
+                            <td>{{ rapor.sensor }}</td>
+                            <td>{{ rapor.min_deger }}</td>
+                            <td>{{ rapor.max_deger }}</td>
+                            <td>{{ rapor.ortalama_deger }}</td>
+                            <td>{{ rapor.anomali_sayisi }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kaynak Kullanımı Raporu -->
+    <div class="card" id="kaynak_raporu">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Kaynak Kullanımı Raporu</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Kaynak</th>
+                            <th>Toplam Kullanım</th>
+                            <th>Ortalama Günlük Kullanım</th>
+                            <th>Maksimum Kullanım</th>
+                            <th>Verimlilik Oranı</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rapor in kaynak_raporu %}
+                        <tr>
+                            <td>{{ rapor.kaynak }}</td>
+                            <td>{{ rapor.toplam_kullanim }}</td>
+                            <td>{{ rapor.ortalama_gunluk }}</td>
+                            <td>{{ rapor.maksimum_kullanim }}</td>
+                            <td>{{ rapor.verimlilik }}%</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Rapor filtrelerini uygula
+document.getElementById('rapor_filtre_formu').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData.entries());
+    
+    fetch('/api/raporlar/filtrele', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    }).then(response => response.json())
+      .then(data => {
+          // Raporları güncelle
+          guncelleRaporlar(data);
+      });
+});
+
+// Raporları güncelle
+function guncelleRaporlar(data) {
+    // Üretim raporunu güncelle
+    if (data.uretim_raporu) {
+        const tbody = document.querySelector('#uretim_raporu tbody');
+        tbody.innerHTML = data.uretim_raporu.map(rapor => `
+            <tr>
+                <td>${rapor.urun}</td>
+                <td>${rapor.toplam_uretim}</td>
+                <td>${rapor.basarili}</td>
+                <td>${rapor.basarisiz}</td>
+                <td>${rapor.ortalama_sure} gün</td>
+            </tr>
+        `).join('');
+    }
+    
+    // Sensör raporunu güncelle
+    if (data.sensor_raporu) {
+        const tbody = document.querySelector('#sensor_raporu tbody');
+        tbody.innerHTML = data.sensor_raporu.map(rapor => `
+            <tr>
+                <td>${rapor.sensor}</td>
+                <td>${rapor.min_deger}</td>
+                <td>${rapor.max_deger}</td>
+                <td>${rapor.ortalama_deger}</td>
+                <td>${rapor.anomali_sayisi}</td>
+            </tr>
+        `).join('');
+    }
+    
+    // Kaynak raporunu güncelle
+    if (data.kaynak_raporu) {
+        const tbody = document.querySelector('#kaynak_raporu tbody');
+        tbody.innerHTML = data.kaynak_raporu.map(rapor => `
+            <tr>
+                <td>${rapor.kaynak}</td>
+                <td>${rapor.toplam_kullanim}</td>
+                <td>${rapor.ortalama_gunluk}</td>
+                <td>${rapor.maksimum_kullanim}</td>
+                <td>${rapor.verimlilik}%</td>
+            </tr>
+        `).join('');
+    }
+}
+
+// Raporu indir
+function raporuIndir() {
+    const raporTuru = document.getElementById('rapor_turu').value;
+    const baslangicTarihi = document.getElementById('baslangic_tarihi').value;
+    const bitisTarihi = document.getElementById('bitis_tarihi').value;
+    
+    window.location.href = `/api/raporlar/indir?turu=${raporTuru}&baslangic=${baslangicTarihi}&bitis=${bitisTarihi}`;
+}
+</script>
+{% endblock %} 
